@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dama-final-realtime
+  namespace: dad-group-20
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dama-final-realtime
+  template:
+    metadata:
+      labels:
+        app: dama-final-realtime
+    spec:
+      containers:
+      - name: realtime
+        image: registry-172.22.21.115.sslip.io/dad-group-20/dama-final-realtime:v1
+        ports:
+        - containerPort: 3001
+        env:
+        - name: HOST
+          value: 0.0.0.0
+        - name: PORT
+          value: '3001'
+        - name: REALTIME_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: dama-final-secrets
+              key: REALTIME_SECRET
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 3001
+          initialDelaySeconds: 3
+          periodSeconds: 10
+        resources:
+          requests:
+            cpu: 50m
+            memory: 64Mi
+          limits:
+            cpu: 500m
+            memory: 256Mi
+        imagePullPolicy: Always
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dama-final-realtime
+  namespace: dad-group-20
+spec:
+  selector:
+    app: dama-final-realtime
+  ports:
+  - port: 3001
+    targetPort: 3001

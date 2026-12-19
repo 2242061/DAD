@@ -1,0 +1,17 @@
+PLANO DE CAPTURAS DE ECRA / AVALIACAO FINAL
+
+1) kubectl -n dad-group-20 get pods -l 'app in (dama-final-api,dama-final-realtime,dama-final-web)'
+2) kubectl -n dad-group-20 get pvc dama-final-sqlite
+3) GET /api/health e GET /health com HTTP 200
+4) Interface: criar utilizador, login, perfil e logout
+5) Duas janelas privadas com sessões distintas: criar sala casual e entrar, fazer lances
+6) Terceira janela: espectar uma partida pública competitiva
+7) Jogar contra bot e mostrar captura obrigatória
+8) Inscrição em torneio, início e fim de ronda (com contas de demonstração e saldo)
+9) Carteira: depósito e levantamento SIMULADOS; incluir sucesso e erro 422
+10) Administração: lista de contas, estatísticas e registo de auditoria
+11) Testes: PHPUnit, node:test, Vue type-check/build
+12) Persistência: recriar Pod e confirmar que os utilizadores permanecem (só com PVC permanente)
+
+Nunca fotografar segredos, tokens, ficheiros .env ou palavras-passe.
+Não indicar testes como realizados sem execução efetiva.

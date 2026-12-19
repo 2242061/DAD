@@ -1,0 +1,151 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dama-final-api
+  namespace: dad-group-20
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: dama-final-api
+  template:
+    metadata:
+      labels:
+        app: dama-final-api
+    spec:
+      securityContext:
+        runAsUser: 82
+        runAsGroup: 82
+        fsGroup: 82
+      initContainers:
+      - name: migracoes
+        image: registry-172.22.21.115.sslip.io/dad-group-20/dama-final-api:v1
+        command:
+        - /bin/sh
+        - -ec
+        args:
+        - touch /data/database.sqlite && php artisan migrate --force
+        env: &id001
+        - name: APP_NAME
+          value: Dama Grupo 20
+        - name: APP_ENV
+          value: production
+        - name: APP_DEBUG
+          value: 'false'
+        - name: APP_URL
+          value: http://damas-dad-group-20-172.22.21.253.sslip.io
+        - name: FRONTEND_URL
+          value: http://damas-dad-group-20-172.22.21.253.sslip.io
+        - name: SANCTUM_STATEFUL_DOMAINS
+          value: damas-dad-group-20-172.22.21.253.sslip.io
+        - name: APP_KEY
+          valueFrom:
+            secretKeyRef:
+              name: dama-final-secrets
+              key: APP_KEY
+        - name: REALTIME_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: dama-final-secrets
+              key: REALTIME_SECRET
+        - name: REALTIME_URL
+          value: http://dama-final-realtime:3001
+        - name: PAYMENTS_URL
+          value: https://dad-payments-api.vercel.app
+        - name: DB_CONNECTION
+          value: sqlite
+        - name: DB_DATABASE
+          value: /data/database.sqlite
+        - name: LOG_CHANNEL
+          value: stderr
+        - name: LOG_LEVEL
+          value: warning
+        - name: SESSION_DRIVER
+          value: database
+        - name: SESSION_SECURE_COOKIE
+          value: 'false'
+        - name: CACHE_STORE
+          value: database
+        - name: QUEUE_CONNECTION
+          value: database
+        - name: MAIL_MAILER
+          value: log
+        - name: DEMO_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: dama-final-secrets
+              key: DEMO_PASSWORD
+        volumeMounts: &id002
+        - name: data
+          mountPath: /data
+        resources:
+          requests:
+            cpu: 50m
+            memory: 96Mi
+          limits:
+            cpu: 500m
+            memory: 256Mi
+        imagePullPolicy: Always
+      containers:
+      - name: api
+        image: registry-172.22.21.115.sslip.io/dad-group-20/dama-final-api:v1
+        ports:
+        - containerPort: 8000
+        env: *id001
+        volumeMounts: *id002
+        readinessProbe:
+          httpGet:
+            path: /api/health
+            port: 8000
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 3
+        livenessProbe:
+          httpGet:
+            path: /up
+            port: 8000
+          initialDelaySeconds: 30
+          periodSeconds: 20
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: '1'
+            memory: 512Mi
+        imagePullPolicy: Always
+      - name: agendador
+        image: registry-172.22.21.115.sslip.io/dad-group-20/dama-final-api:v1
+        command:
+        - php
+        - artisan
+        - schedule:work
+        - --no-interaction
+        env: *id001
+        volumeMounts: *id002
+        resources:
+          requests:
+            cpu: 20m
+            memory: 64Mi
+          limits:
+            cpu: 250m
+            memory: 192Mi
+        imagePullPolicy: Always
+      volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: dama-final-sqlite
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dama-final-api
+  namespace: dad-group-20
+spec:
+  selector:
+    app: dama-final-api
+  ports:
+  - port: 8000
+    targetPort: 8000

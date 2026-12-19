@@ -1,0 +1,12 @@
+# Usar apenas quando o armazenamento Longhorn estiver funcional.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: dama-final-sqlite
+  namespace: dad-group-20
+spec:
+  storageClassName: longhorn
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 1Gi

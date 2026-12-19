@@ -1,0 +1,13 @@
+# Alternativa persistente num único nó, se a StorageClass local-path existir.
+# NÃO é tolerante a falha de nó. Nunca usar em simultâneo com longhorn.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: dama-final-sqlite
+  namespace: dad-group-20
+spec:
+  storageClassName: local-path
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 1Gi

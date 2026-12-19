@@ -1,0 +1,47 @@
+# Mesmo domínio e caminhos relativos: cookies de sessão e WebSocket sem CORS.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: dama-final-ingress
+  namespace: dad-group-20
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: damas-dad-group-20-172.22.21.253.sslip.io
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: dama-final-api
+                port:
+                  number: 8000
+          - path: /sanctum
+            pathType: Prefix
+            backend:
+              service:
+                name: dama-final-api
+                port:
+                  number: 8000
+          - path: /socket.io
+            pathType: Prefix
+            backend:
+              service:
+                name: dama-final-realtime
+                port:
+                  number: 3001
+          - path: /up
+            pathType: Exact
+            backend:
+              service:
+                name: dama-final-api
+                port:
+                  number: 8000
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: dama-final-web
+                port:
+                  number: 8080

@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dama-final-web
+  namespace: dad-group-20
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dama-final-web
+  template:
+    metadata:
+      labels:
+        app: dama-final-web
+    spec:
+      containers:
+      - name: web
+        image: registry-172.22.21.115.sslip.io/dad-group-20/dama-final-web:v1
+        ports:
+        - containerPort: 8080
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 3
+          periodSeconds: 10
+        resources:
+          requests:
+            cpu: 30m
+            memory: 48Mi
+          limits:
+            cpu: 300m
+            memory: 128Mi
+        imagePullPolicy: Always
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dama-final-web
+  namespace: dad-group-20
+spec:
+  selector:
+    app: dama-final-web
+  ports:
+  - port: 8080
+    targetPort: 8080

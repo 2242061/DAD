@@ -1,0 +1,21 @@
+EVIDENCIAS A REGISTAR ANTES DE SUBMETER (GRUPO 20)
+[ ] Docker build e push dos 3 serviços realizados e digest anotado
+[ ] PVC persistente Bound e Pod API 2/2 Running (API + agendador)
+[ ] API 200 em /api/health
+[ ] Websocket Socket.IO responde a server:ready
+[ ] Vue abre no endereço final
+[ ] Testados registo, login, perfil, logout
+[ ] Dois jogadores fazem lances na mesma sala
+[ ] Treino contra bot funciona
+[ ] Espetador consegue acompanhar uma partida competitiva
+[ ] Ranking altera após partida competitiva
+[ ] Torneio de 4 participantes com prémios e finalização
+[ ] Carteira: transação simulada 201, falha 422 e saldo
+[ ] Admin gere utilizadores e verifica auditoria
+[ ] Persistência confirmada após substituição controlada do Pod
+[ ] PHP Unit, node:test, build Vue (n.º testes e data)
+[ ] Relatório com dados do grupo, arquitetura, opções e limites reais
+[ ] Questionários individuais submetidos
+[ ] Código sem .env, passwords, APP_KEY, REALTIME_SECRET, dados pessoais
+
+Recordar: nenhuma das caixas acima é automaticamente confirmada pelo simples facto de constar no código.

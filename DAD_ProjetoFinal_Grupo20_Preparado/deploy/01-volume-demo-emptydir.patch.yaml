@@ -1,0 +1,8 @@
+# Atenção: APENAS DEMONSTRAÇÃO - perde dados quando o Pod é substituído.
+# Aplicar apenas ao Deployment já criado, com kubectl patch --type=strategic.
+spec:
+  template:
+    spec:
+      volumes:
+        - name: data
+          emptyDir: {}
